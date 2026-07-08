@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devansh Negi · AI Consumer Intelligence · Open Opportunities</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0b0f1a;
+            color: #e2e8f0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: radial-gradient(circle at 30% 10%, #1a1f33 0%, #0b0f1a 80%);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .presentation-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slide-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 60px;
+            position: relative;
+            z-index: 1;
+            overflow-y: auto;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            max-height: 85vh;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeUp 0.45s ease-out;
+            padding: 10px 0;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-number {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #06b6d4;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+
+        .slide-title {
+            font-size: clamp(2.2rem, 5vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .slide-title .highlight {
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide-subtitle {
+            font-size: clamp(1rem, 1.8vw, 1.8rem);
+            font-weight: 400;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            max-width: 80%;
+        }
+
+        .slide-content {
+            font-size: clamp(1rem, 1.4vw, 1.5rem);
+            color: #cbd5e1;
+            line-height: 1.6;
+            max-width: 90%;
+        }
+
+        .slide-content ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .slide-content ul li {
+            padding: 0.5rem 0 0.5rem 1.8rem;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .slide-content ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #06b6d4;
+            font-weight: 700;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-top: 1rem;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            border-radius: 16px;
+            padding: 1.8rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .stat-box .big-number {
+            font-size: clamp(2rem, 4vw, 3.8rem);
+            font-weight: 800;
+            color: #06b6d4;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-box .label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+        }
+
+        .pill-tag {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #a78bfa;
+            margin-right: 0.6rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .pill-tag.location {
+            background: rgba(6, 182, 212, 0.12);
+            border-color: rgba(6, 182, 212, 0.25);
+            color: #67e8f9;
+        }
+
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 2;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-controls button {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-controls button:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: #06b6d4;
+            color: #06b6d4;
+        }
+
+        .slide-counter {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #94a3b8;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .dots {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            max-width: 300px;
+            justify-content: center;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #334155;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 0;
+        }
+
+        .dot.active {
+            background: #06b6d4;
+            width: 24px;
+            border-radius: 12px;
+        }
+
+        .dot:hover {
+            background: #64748b;
+        }
+
+        @media (max-width: 768px) {
+            .slide-wrapper {
+                padding: 15px 20px;
+            }
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .slide-title {
+                font-size: 2rem;
+            }
+            .slide-subtitle {
+                max-width: 100%;
+                font-size: 1rem;
+            }
+            .slide-content {
+                max-width: 100%;
+                font-size: 0.95rem;
+            }
+            .footer-meta {
+                padding: 10px 16px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .dots {
+                max-width: 150px;
+            }
+            .nav-controls button {
+                width: 36px;
+                height: 36px;
+                font-size: 1rem;
+            }
+            .slide-number {
+                font-size: 0.6rem;
+            }
+        }
+
+        .slide-wrapper::-webkit-scrollbar {
+            width: 4px;
+        }
+        .slide-wrapper::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .slide-wrapper::-webkit-scrollbar-thumb {
+            background: #06b6d4;
+            border-radius: 8px;
+        }
+
+        .money-highlight {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+        
+        .location-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container" id="app">
+
+        <div class="slide-wrapper" id="slideWrapper">
+            <!-- SLIDES -->
+            <div class="slide active" data-index="0">
+                <div class="slide-number">01 / 28</div>
+                <div class="slide-title">Devansh Negi<br><span class="highlight">AI Consumer Intelligence Expert</span></div>
+                <div class="slide-subtitle">Transforming Data into Strategic Business Decisions</div>
+                <div class="slide-content">
+                    <div style="display:flex; flex-wrap:wrap; gap: 10px; margin-top: 20px;">
+                        <span class="pill-tag">AI & Consumer Insights</span>
+                        <span class="pill-tag">AdTech & Analytics</span>
+                        <span class="pill-tag">Executive Strategy</span>
+                    </div>
+                    <div style="margin-top: 25px;">
+                        <p style="font-weight: 600; color: #94a3b8; font-size: 0.9rem; letter-spacing: 1px;">📍 OPEN TO ALL OPPORTUNITIES</p>
+                        <div class="location-grid">
+                            <span class="pill-tag location">Delhi</span>
+                            <span class="pill-tag location">Mumbai</span>
+                            <span class="pill-tag location">Bengaluru</span>
+                            <span class="pill-tag location">Pune</span>
+                            <span class="pill-tag location">Chennai</span>
+                            <span class="pill-tag location">Abroad</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 30px; font-size: 1.1rem; color: #94a3b8;">"The companies that understand consumers the best will build the world's most valuable businesses."</p>
+                </div>
+            </div>
+
+            <div class="slide" data-index="1">
+                <div class="slide-number">02 / 28</div>
+                <div class="slide-title">My Mission</div>
+                <div class="slide-content">
+                    <p style="font-size: 1.4rem; font-weight: 300; margin-bottom: 20px;">To become the world's <span style="color:#06b6d4; font-weight:700;">most valuable</span> AI Consumer Intelligence expert.</p>
+                    <ul>
+                        <li>Help organizations understand people better than ever before.</li>
+                        <li>Transform consumer data into predictable business growth.</li>
+                        <li>Bridge the gap between <strong>AI processing power</strong> and <strong>human behavioral science</strong>.</li>
+                    </ul>
+                    <div style="margin-top: 30px; padding: 20px; background: rgba(6,182,212,0.05); border-radius: 12px; border-left: 4px solid #06b6d4;">
+                        <p style="font-style: italic; color:#cbd5e1;">"AI processes information. I explain why people make decisions. The combination creates extraordinary value."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-index="2">
+                <div class="slide-number">03 / 28</div>
+                <div class="slide-title">The Data Paradox</div>
+                <div class="slide-content">
+                    <p style="font-weight:600; color:#f8fafc; font-size:1.2rem;">Drowning in data. Starving for insights.</p>
+                    <div class="grid-2col" style="margin-top: 20px;">
+                        <div class="stat-box">
+                            <span class="big-number">80%+</span>
+                            <span class="label">Data is unstructured / ignored</span>
+                            <p style="margin-top:10px; font-size:0.9rem;">Streaming, e-commerce, telecom, banking, location — massive silos.</p>
+                        </div>
+                        <div class="stat-box">
+                            <span class="big-number">90%</span>
+                            <span class="label">Organizations fail to convert data to strategy</span>
+                            <p style="margin-top:10px; font-size:0.9rem;">Insights remain trapped in dashboards, not boardrooms.</p>
+                        </div>
+                    </div>
+                    <p style="margin-top: 20px; color: #94a3b8;">My solution: AI + Behavioral Economics → Clear, decisive action.</p>
+                </div>
+            </div>
+
+            <div class="slide" data-index="3">
+                <div class="slide-number">04 / 28</div>
+                <div class="slide-title">Location Flexibility</div>
+                <div class="slide-content">
+                    <p style="font-size:1.3rem; margin-bottom: 20px;">🌍 <span style="color:#06b6d4;">Open to Relocation · India & Global</span></p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <p style="font-weight: 600; color: #f8fafc;">🇮🇳 India</p>
+                            <ul style="margin-top: 5px;">
+                                <li>Delhi NCR</li>
+                                <li>Mumbai</li>
+                                <li>Bengaluru</li>
+                                <li>Pune</li>
+                                <li>Chennai</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p style="font-weight: 600; color: #f8fafc;">🌏 Abroad</p>
+                            <ul style="margin-top: 5px;">
+                                <li>USA (NYC / SF)</li>
+                                <li>UK (London)</li>
+                                <li>UAE (Dubai)</li>
+                                <li>Singapore</li>
+                                <li>Australia</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style="margin-top: 25px; background: rgba(139,92,246,0.1); padding: 15px; border-radius: 12px; border:1px solid rgba(139,92,246,0.2);">
+                        <p style="color:#cbd5e1;">✅ Visa sponsorship ready · Unencumbered · Available within 30 days</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-index="4">
+                <div class="slide-number">05 / 28</div>
+                <div class="slide-title">The Intersection of <span class="highlight">Four Powers</span></div>
+                <div class="slide-content">
+                    <div class="grid-2col" style="margin-top:10px;">
+                        <div><span class="pill-tag" style="background:#06b6d430; border-color:#06b6d4;">🧠 AI & ML</span><br>LLMs, RAG, Agents, Predictive Analytics</div>
+                        <div><span class="pill-tag" style="background:#8b5cf630; border-color:#8b5cf6;">👥 Consumer Intel</span><br>Behavioral Science, Audience Analytics</div>
+                        <div><span class="pill-tag" style="background:#f59e0b30; border-color:#f59e0b;">📈 AdTech & Media</span><br>CTV, Retail Media, Identity Resolution</div>
+                        <div><span class="pill-tag" style="background:#10b98130; border-color:#10b981;">🎯 Executive Strategy</span><br>Storytelling, Growth, M&A Intelligence</div>
+                    </div>
+                    <p style="margin-top: 25px; color: #94a3b8; text-align:center;">I speak the language of Engineers, Marketers, and the Board — <strong>fluently</strong>.</p>
+                </div>
+            </div>
+
+            <div class="slide" data-index="5">
+                <div class="slide-number">06 / 28</div>
+                <div class="slide-title">Agenda for Leaders</div>
+                <div class="slide-content">
+                    <ul>
+                        <li><strong>1.</strong> The New Consumer Economy (2026 Reality)</li>
+                        <li><strong>2.</strong> My Core Capabilities (AI + Human Behavior)</li>
+                        <li><strong>3.</strong> The <span style="color:#06b6d4;">InsightOS</span> Vision — My Legacy Product</li>
+                        <li><strong>4.</strong> The ROI of Hiring Me (Value Creation)</li>
+                        <li><strong>5.</strong> My 100-Day Global Strategy</li>
+                        <li><strong>6.</strong> Call to Action</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="slide" data-index="6">
+                <div class="slide-number">07 / 28</div>
+                <div class="slide-title">Career Alchemy</div>
+                <div class="slide-content">
+                    <ul>
+                        <li><strong>Entrepreneurship:</strong> Built businesses from scratch — understands P&L, CAC, and growth loops.</li>
+                        <li><strong>Digital & AdTech:</strong> Campaign planning, audience targeting, competitive intelligence.</li>
+                        <li><strong>Strategy & BI:</strong> Intelligence reports on OTT, Quick Commerce, Retail Media, Consumer Cohorts.</li>
+                        <li><strong>Education:</strong> LL.M (Law), PGDM (HRD), PGDIB — <span style="color:#fbbf24;">Ranked #1 University-wide</span>.</li>
+                    </ul>
+                    <p style="margin-top:15px; color:#06b6d4;">Result: A leader who doesn't just analyze data — they <em>operationalize</em> it for growth.</p>
+                </div>
+            </div>
+
+            <div class="slide" data-index="7">
+                <div class="slide-number">08 / 28</div>
+                <div class="slide-title">Capability #1: <span class="highlight">AI-Assisted Consumer Research</span></div>
+                <div class="slide-content">
+                    <ul>
+                        <li>Using <strong>LLMs, RAG, and AI Agents</strong> to analyze unstructured data (reviews, social, call transcripts).</li>
+                        <li>Identify sentiment shifts and emerging needs <em>before</em> they become trends.</li>
+                        <li><strong>Outcome:</strong> Reduces time-to-insight from weeks to <span style="color:#fbbf24;">minutes</span>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="slide" data-index="8">
+                <div class="slide-number">09 / 28</div>
+                <div class="slide-title">Capability #2: <span class="highlight">Audience Analytics & Identity</span></div>
+                <div class="slide-content">
+                    <ul>
+                        <li>Connect fragmented data (CTV, Retail, Web, Mobile) into a <strong>unified consumer view</strong>.</li>
+                        <li>Enable hyper-personalized marketing & product development.</li>
+                        <li><strong>Global Relevance:</strong> In a cookieless world, Identity Resolution is the #1 CMO priority.</li>
+                    </ul>
+                    <div style="margin-top:20px; padding:10px; background:rgba(255,255,255,0.02); border-radius:8px;">
+                        <p style="font-size:0.9rem; color:#94a3b8;">🧩 Privacy-first advertising · Deterministic & Probabilistic matching</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-index="9">
+                <div class="slide-number">10 / 28</div>
+                <div class="slide-title">Capability #3: <span class="highlight">Predictive Analytics & Behavioral Economics</span></div>
+                <div class="slide-content">
+                    <ul>
+                        <li>Combine <strong>Machine Learning</strong> with <strong>Behavioral Psychology</strong> to predict <em>why</em> behavior changes.</li>
+                        <li>Answer the million-dollar questions: <em>"Which audience?"</em> and <em>"Which market next?"</em></li>
+                        <li><strong>Tech Stack:</strong> SQL, Python, Marketing Science, Attribution Modeling.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="slide" data-index="10">
+                <div class="slide-number">11 / 28</div>
+                <div class="slide-title">Capability #4: <span class="highlight">Executive Storytelling</span></div>
+                <div class="slide-content">
+                    <ul>
+                        <li>Translate complex data into <strong>clear, strategic narratives</strong> for Global CEOs, CMOs, and Boards.</li>
+                        <li>Ensure insights lead to <em>action</em>, not analysis paralysis.</li>
+                        <li><strong>Proven:</strong> Designed intelligence reports for OTT platforms and digital ecosystems.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="slide" data-index="11">
+                <div class="slide-number">12 / 28</div>
+                <div class="slide-title">The <span class="highlight">X-Factor</span></div>
+                <div class="slide-content">
+                    <ul>
+                        <li>Most Data Scientists don't understand marketing strategy.</li>
+                        <li>Most Marketers don't understand data science.</li>
+                        <li>Most Strategists don't understand AI architecture.</li>
+                    </ul>
+                    <p style="margin-top: 25px; font-size: 1.3rem; font-weight: 600; color:#f8fafc;"><span style="color:#06b6d4;">Devansh Negi</span> speaks all three languages fluently.</p>
+                    <p style="color:#94a3b8;">I am the translator between the tech team, the marketing team, and the boardroom.</p>
+                </div>
+            </div>
+
+            <div class="slide" data-index="12">
+                <div class="slide-number">13 / 28</div>
+                <div class="slide-title">Technical Mastery</div>
+                <div class="slide-content">
+                    <div style="display:flex; flex-wrap:wrap; gap: 8px; margin-bottom:20px;">
+                        <span class="pill-tag">LLMs</span><span class="pill-tag">AI Agents</span><span class="pill-tag">RAG</span>
+                        <span class="pill-tag">Predictive Analytics</span><span class="pill-tag">SQL</span><span class="pill-tag">Python</span>
+                        <span class="pill-tag">Identity Resolution</span><span class="pill-tag">Attribution</span><span class="pill-tag">CTV</span>
+                        <span class="pill-tag">Retail Media</span><span class="pill-tag">Privacy-First AdTech</span>
+                        <span class="pill-tag">Consumer Psychology</span><span class="pill-tag">Behavioral Economics</span>
+                    </div>
+                    <p style="color:#94a3b8;">Continuously learning. Continuously building.</p>
+                </div>
+            </div>
+
+            <div class="slide" data-index="13">
+                <div class="slide-number">14 / 28</div>
+                <div class="slide-title">Introducing <span class="highlight">INSIGHTOS</span></div>
+                <div class="slide-content">
+                    <div style="background: linear-gradient(145deg, rgba(6,182,212,0.1), rgba(139,92,246,0.05)); padding: 25px; border-radius: 20px; border:1px solid rgba(6,182,212,0.2);">
+                        <p style="font-size: 1.8rem; font-weight:700; color:#f8fafc; margin-bottom:10px;">The AI-Powered Consumer Intelligence Platform</p>
+                        <p style="font-size:1.1rem; color:#cbd5e1;">Ask complex questions in natural language → Get actionable recommendations backed by data, behavioral insights, and predictive intelligence.</p>
+                        <p style="margin-top: 15px; font-style:italic; color:#06b6d4;">"I am not just building a career. I am building the operating system for the modern consumer economy."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-index="14">
+                <div class="slide-number">15 / 28</div>
+                <div class="slide-title">How InsightOS Transforms Business</div>
+                <div class="slide-content">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:10px;">
+                        <div style="background:rgba(255,0,0,0.05); padding:20px; border-radius:12px; border:1px solid rgba(255,0,0,0.1);">
+                            <p style="font-weight:700; color:#f87171;">Traditional</p>
+                            <p style="font-size:0.9rem;">Isolated reports · Static dashboards · Siloed data</p>
+                        </div>
+                        <div style="background:rgba(6,182,212,0.05); padding:20px; border-radius:12px; border:1px solid rgba(6,182,212,0.2);">
+                            <p style="font-weight:700; color:#06b6d4;">InsightOS</p>
+                            <p style="font-size:0.9rem;">Intelligent ecosystem · Predictive foresight · Unified consumer view</p>
+                        </div>
+                    </div>
+                    <div style="margin-top:20px; background:rgba(255,255,255,0.02); padding:15px; border-radius:8px;">
+                        <p style="color:#94a3b8;">💡 <em>Example:</em> "Why are Gen Z users churning?" → InsightOS gives a 3-step retention strategy in seconds.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-index="15">
+                <div class="slide-number">16 / 28</div>
+                <div class="slide-title">Value Creation Mindset</div>
+                <div class="slide-content">
+                    <p style="font-weight:600; margin-bottom:15px;">I focus on high-impact outcomes, not just activities.</p>
+                    <div class="grid-2col">
+                        <div class="stat-box" style="border-color:#f59e0b;">
+                            <span class="big-number" style="color:#f59e0b;">Cost Savings</span>
+                            <span class="label">AdTech waste reduction + Churn mitigation</span>
+                        </div>
+                        <div class="stat-box" style="border-color:#10b981;">
+                            <span class="big-number" style="color:#10b981;">Revenue Growth</span>
+                            <span class="label">New cohorts, market expansion, pricing optimization</span>
+                        </div>
+                    </div>
+                    <p style="margin-top:20px; font-size:1.1rem; text-align:center; border-top:1px solid #334155; padding-top:15px; color:#94a3b8;">My goal: deliver <span style="color:#fbbf24; font-weight:800;">10x+ ROI</span> on my compensation through data-driven decisions.</p>
+                </div>
+            </div>
+
+            <div class="slide" data-index="16">
+                <div class="slide-number">17 / 28</div>
+                <div class="slide-title">Compensation & Availability</div>
+                <div class="slide-content">
+                    <ul>
+                        <li><strong>Compensation:</strong> Open to market-aligned discussions based on role scope, location, and impact.</li>
+                        <li><strong>Flexibility:</strong> Open to fixed + performance-based models.</li>
+                        <li><strong>Availability:</strong> Ready to join immediately (notice period negotiable).</li>
+                        <li><strong>Locations:</strong> Open to <span style="color:#06b6d4;">Delhi, Mumbai, Bengaluru, Pune, Chennai</span> or <span style="color:#06b6d4;">International</span>.</li>
+                    </ul>
+                    <div style="margin-top:20px; background:rgba(251,191,36,0.05); border:2px solid rgba(251,191,36,0.15); border-radius:16px; padding:15px; text-align:center;">
+                        <p style="color:#fbbf24; font-weight:700; font-size:1.2rem;">✅ Open to all kinds of opportunities</p>
+                        <p style="color:#94a3b8;">Full-time · Contract · Consulting · Fractional Leadership</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-index="17">
+                <div class="slide-number">18 / 28</div>
+                <div class="slide-title">The <span class="highlight">"Now"</span> Factor — Why 2026</div>
+                <div class="slide-content">
+                    <ul>
+                        <li><strong>AI Tipping Point:</strong> Enterprises need leaders who <em>implement</em> AI on consumer data, not just talk about it.</li>
+                        <li><strong>Privacy Shift:</strong> Death of 3rd-party cookies. My expertise in <strong>privacy-first identity resolution</strong> is the #1 most sought-after skill.</li>
+                        <li><strong>My Status:</strong> Ready to leave current role and build my legacy. I am not job-hopping; I am <span style="color:#06b6d4;">mission-matching</span>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="slide" data-index="18">
+                <div class="slide-number">19 / 28</div>
+                <div class="slide-title">My 100-Day Onboarding Plan</div>
+                <div class="slide-content">
+                    <ul>
+                        <li><strong>Day 1-30:</strong> Deep-dive audit of data stack, tech partnerships, and insight gaps. Interview regional heads.</li>
+                        <li><strong>Day 31-60:</strong> Pilot AI/RAG workflow on a pressing business question. Deliver a "Quick-Win" to the Board.</li>
+                        <li><strong>Day 61-100:</strong> Present 3-year roadmap — architecture, talent, budget to turn the org into an AI-powered powerhouse.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="slide" data-index="19">
+                <div class="slide-number">20 / 28</div>
+                <div class="slide-title">Target Organizations</div>
+                <div class="slide-content">
+                    <p style="margin-bottom:15px;">Open to diverse industries and company stages:</p>
+                    <ul>
+                        <li><strong>Big Tech:</strong> Google, Meta, Amazon, Netflix, Uber</li>
+                        <li><strong>Consultancies:</strong> McKinsey, BCG, Bain (Advanced Analytics)</li>
+                        <li><strong>Media & Telecom:</strong> Disney, Comcast, Jio, AT&T</li>
+                        <li><strong>Retail & CPG:</strong> Unilever, P&G, Walmart, Target</li>
+                        <li><strong>AdTech/MarTech:</strong> The Trade Desk, Criteo, Salesforce</li>
+                        <li><strong>Startups & Unicorns:</strong> Series B+ high-growth companies</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="slide" data-index="20">
+                <div class="slide-number">21 / 28</div>
+                <div class="slide-title">Consumer Questions <span class="highlight">I Answer</span> for Leaders</div>
+                <div class="slide-content">
+                    <ul>
+                        <li>❓ <em>"Who is our next customer?"</em></li>
+                        <li>❓ <em>"Why are they leaving us for the competitor?"</em></li>
+                        <li>❓ <em>"Which market should we enter next year?"</em></li>
+                        <li>❓ <em>"What will consumers want 6 months from now, before they even know it?"</em></li>
+                    </ul>
+                    <p style="margin-top:20px; color:#06b6d4; font-weight:600;">My Guarantee: Data-backed, behavioral-proof answers to every single one.</p>
+                </div>
+            </div>
+
+            <div class="slide" data-index="21">
+                <div class="slide-number">22 / 28</div>
+                <div class="slide-title">Addressing the <span style="color:#f87171;">"Experience Abroad"</span> Doubt</div>
+                <div class="slide-content">
+                    <ul>
+                        <li><strong>Q:</strong> Has he worked in a foreign market before?</li>
+                        <li><strong>A:</strong> My businesses served international tourists (hospitality). My academic curriculum was globally focused (PGDIB). My intelligence reports cover <em>global</em> OTT and streaming ecosystems.</li>
+                    </ul>
+                    <div style="margin-top:20px; background:rgba(6,182,212,0.05); padding:15px; border-radius:12px;">
+                        <p style="font-weight:500;">Truth: Consumer psychology is universal. Whether in Mumbai or Manhattan, humans are driven by the same behavioral triggers. I translate <em>local</em> data into <em>global</em> strategy.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-index="22">
+                <div class="slide-number">23 / 28</div>
+                <div class="slide-title">Leadership Philosophy</div>
+                <div class="slide-content">
+                    <ul>
+                        <li><strong>On Data:</strong> "Data is the new oil, but unrefined data is just crude. I am your refinery."</li>
+                        <li><strong>On AI:</strong> "AI won't take your job—but a leader who uses AI <em>will</em> take the market share of those who don't."</li>
+                        <li><strong>On Teams:</strong> I build interdisciplinary teams (Engineers + Psychologists + Marketers) that function as a single, high-velocity insight engine.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="slide" data-index="23">
+                <div class="slide-number">24 / 28</div>
+                <div class="slide-title">The Legacy I Want to Build</div>
+                <div class="slide-content">
+                    <p style="font-size:1.2rem; font-weight:300;">I don't want to be just another executive.</p>
+                    <p style="font-size:1.6rem; font-weight:700; color:#f8fafc; margin:15px 0;">I want to be remembered as the person who built <span style="color:#06b6d4;">InsightOS</span>.</p>
+                    <p style="font-size:1.1rem; color:#94a3b8;">The platform that powered the next wave of global consumer giants.</p>
+                    <div style="margin-top:20px; border-left: 4px solid #8b5cf6; padding-left:20px;">
+                        <p style="font-style:italic;">"I am looking for a founding executive partner who wants to dominate their industry."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-index="24">
+                <div class="slide-number">25 / 28</div>
+                <div class="slide-title">Testimonials</div>
+                <div class="slide-content">
+                    <div style="background:rgba(255,255,255,0.02); padding:30px; border-radius:16px; border:1px solid #334155;">
+                        <p style="font-size:1.3rem; font-weight:300; font-style:italic; color:#cbd5e1;">"Devansh possesses a rare blend of analytical rigor and creative intuition. He doesn't just report the numbers; he explains the <span style="color:#06b6d4;">human story</span> behind them—a skill that is terrifyingly rare in the AI age."</p>
+                        <p style="margin-top:15px; color:#64748b;">— Senior Partner, Global Consulting Firm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-index="25">
+                <div class="slide-number">26 / 28</div>
+                <div class="slide-title">Call to Action</div>
+                <div class="slide-content">
+                    <p style="font-size:1.2rem; font-weight:500;">To the Leadership Team:</p>
+                    <p style="font-size:1.1rem; margin: 15px 0;">Let's have a <strong>strategic conversation</strong>, not an interview.</p>
+                    <ul>
+                        <li>Tell me your biggest consumer intelligence challenge.</li>
+                        <li>I will show you, in real-time, how an AI-Consumer Intelligence mindset solves it.</li>
+                    </ul>
+                    <div style="margin-top:25px; display:flex; gap:15px; flex-wrap:wrap;">
+                        <span class="pill-tag" style="background:#06b6d4; color:#0b0f1a; border-color:#06b6d4; font-weight:700;">Available for virtual / in-person meeting</span>
+                        <span class="pill-tag" style="background:#8b5cf6; color:#fff; border-color:#8b5cf6;">Immediate availability</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-index="26">
+                <div class="slide-number">27 / 28</div>
+                <div class="slide-title">Why India's Top Metro Cities?</div>
+                <div class="slide-content">
+                    <ul>
+                        <li><strong>Delhi NCR:</strong> Media, e-commerce, and startup hub.</li>
+                        <li><strong>Mumbai:</strong> Financial capital, FMCG, and entertainment.</li>
+                        <li><strong>Bengaluru:</strong> Tech and innovation ecosystem.</li>
+                        <li><strong>Pune:</strong> Manufacturing, automotive, and IT.</li>
+                        <li><strong>Chennai:</strong> Auto, healthcare, and fintech.</li>
+                    </ul>
+                    <p style="margin-top:20px; color:#06b6d4;">I am ready to contribute wherever the opportunity is the strongest.</p>
+                </div>
+            </div>
+
+            <div class="slide" data-index="27">
+                <div class="slide-number">28 / 28</div>
+                <div class="slide-title">The Future Belongs to Those Who Understand <span class="highlight">Consumers</span> Better Than Anyone Else.</div>
+                <div class="slide-content" style="text-align:center;">
+                    <p style="font-size:1.8rem; font-weight:300; margin: 30px 0;">Let's Build That Future. <span style="color:#06b6d4;">Together.</span></p>
+                    <div style="margin-top:40px; padding:20px; border-top:1px solid #334155;">
+                        <p style="font-weight:700; font-size:1.2rem;">Devansh Negi</p>
+                        <p style="color:#94a3b8;">linkedin.com/in/devanshnegi</p>
+                        <div style="margin-top:15px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                            <span class="pill-tag location">Delhi</span>
+                            <span class="pill-tag location">Mumbai</span>
+                            <span class="pill-tag location">Bengaluru</span>
+                            <span class="pill-tag location">Pune</span>
+                            <span class="pill-tag location">Chennai</span>
+                            <span class="pill-tag location">Abroad</span>
+                        </div>
+                        <p style="color:#fbbf24; font-weight:600; margin-top:15px;">Open to all opportunities · India & Global · Ready to Relocate</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER NAV -->
+        <div class="footer-meta">
+            <div class="dots" id="dotsContainer"></div>
+            <div class="nav-controls">
+                <button id="prevBtn" aria-label="Previous slide">‹</button>
+                <span class="slide-counter" id="slideCounter">1 / 28</span>
+                <button id="nextBtn" aria-label="Next slide">›</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const slides = document.querySelectorAll('.slide');
+            const totalSlides = slides.length;
+            let current = 0;
+            let isTransitioning = false;
+
+            const dotsContainer = document.getElementById('dotsContainer');
+            const counter = document.getElementById('slideCounter');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.classList.add('dot');
+                if (i === 0) dot.classList.add('active');
+                dot.dataset.index = i;
+                dot.addEventListener('click', () => goTo(i));
+                dotsContainer.appendChild(dot);
+            }
+
+            const dots = dotsContainer.querySelectorAll('.dot');
+
+            function updateUI() {
+                slides.forEach((slide, idx) => {
+                    slide.classList.toggle('active', idx === current);
+                });
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle('active', idx === current);
+                });
+                counter.textContent = `${current + 1} / ${totalSlides}`;
+                document.getElementById('slideWrapper').scrollTop = 0;
+            }
+
+            function goTo(index) {
+                if (isTransitioning) return;
+                if (index < 0) index = 0;
+                if (index >= totalSlides) index = totalSlides - 1;
+                if (index === current) return;
+                isTransitioning = true;
+                current = index;
+                updateUI();
+                setTimeout(() => { isTransitioning = false; }, 300);
+            }
+
+            function next() { goTo(current + 1); }
+            function prev() { goTo(current - 1); }
+
+            prevBtn.addEventListener('click', prev);
+            nextBtn.addEventListener('click', next);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+                    e.preventDefault();
+                    next();
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    prev();
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    goTo(0);
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    goTo(totalSlides - 1);
+                }
+            });
+
+            let touchStartX = 0;
+            let touchStartY = 0;
+            const wrapper = document.getElementById('slideWrapper');
+
+            wrapper.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            wrapper.addEventListener('touchend', (e) => {
+                const diffX = touchStartX - e.changedTouches[0].screenX;
+                const diffY = touchStartY - e.changedTouches[0].screenY;
+                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
+                    if (diffX > 0) next();
+                    else prev();
+                }
+            }, { passive: true });
+
+            updateUI();
+        })();
+    </script>
+</body>
+</html>
